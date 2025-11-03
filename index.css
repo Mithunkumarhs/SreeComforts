@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;     
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+  font-family: var(--FiraSans-font);
+}
+
+:root {
+  --primary-color: #23bcec;
+  --primary-light: #eafbfb;
+  --white-color: #ffff;
+  --black-color: #000;
+  --text-color: #80491f;
+  --secondary-color: #ecb934;
+  --text-light: #5a8695;
+  --FiraSans-font: "Fira Sans", sans-serif;
+  --FacultyGlyphic: "Faculty Glyphic", sans-serif;
+
+
+  --transition-regular: .3s;
+  --transition-slow: .6s;
+}
+
+h1{
+  font-family: var(--FacultyGlyphic);
+}
+
+h2,h3,h4,h5,h6{
+  font-family: var(--FiraSans-font);
+  color: var(--white-color);
+}
+
+p {
+  color: var(--text-light);
+}
+
+html {
+  overflow-x: hidden;
+}
+
+
+.menu {
+  transition: var(--transition-regular) !important;
+}
+
+.menu li a{
+  position: relative;
+  z-index: 1;
+  padding: 2px 10px;
+  display: inline-block;
+  transition: var(--transition-regular);
+}
+
+.menu li a::after{
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  transition: var(--transition-regular);
+  z-index: -1;
+  opacity: 0;
+  transition-delay: .1s;
+}
+
+.menu li:hover a::after{
+  opacity: 1;
+}
+
+@media screen and (max-width: 900px) {
+  .navbar{
+    padding: 20px 4%;
+  }
+
+  .menu{
+    line-height: 3.25rem;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-in forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
